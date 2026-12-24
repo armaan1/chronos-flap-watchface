@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="480" height="480" clipShape="CIRCLE">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <Metadata key="PREVIEW_TIME" value="10:08:32" />
+
+  <UserConfigurations>
+    <ColorConfiguration id="flip_theme" displayName="theme_label" defaultValue="theme_0">
+      <ColorOption id="theme_0" displayName="theme_matte_charcoal" colors="#FF24262B #FFF2F0EB #FFE29A3E" />
+      <ColorOption id="theme_1" displayName="theme_warm_ivory" colors="#FFE9E4D8 #FF171614 #FFC96A32" />
+      <ColorOption id="theme_2" displayName="theme_amoled_mono" colors="#FF121214 #FFECECEE #FFD4D6DC" />
+      <ColorOption id="theme_3" displayName="theme_braun_amber" colors="#FF1D1D1A #FFF0A43E #FFF0A43E" />
+      <ColorOption id="theme_4" displayName="theme_slate_sage" colors="#FF242D2B #FFE4EAE6 #FF7BA895" />
+      <ColorOption id="theme_5" displayName="theme_midnight_navy" colors="#FF182132 #FFEDF2F9 #FF5C90D6" />
+    </ColorConfiguration>
+    <BooleanConfiguration id="show_seconds" displayName="seconds_label" defaultValue="FALSE" />
+    <BooleanConfiguration id="show_dial_ring" displayName="ring_label" defaultValue="TRUE" />
+  </UserConfigurations>
+
+  <Scene backgroundColor="#FF000000">
+    <!-- Active Background Plane -->
+    <PartDraw name="dial_background" x="0" y="0" width="480" height="480">
+      <Ellipse x="0" y="0" width="480" height="480">
+        <Fill color="#FF000000" />
+      </Ellipse>
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+    </PartDraw>
+    <!-- Minimal 60-minute perimeter index -->
+    <Group name="perimeter_ticks" x="0" y="0" width="480" height="480">
+      <PartDraw x="12" y="12" width="456" height="456">
+        <Arc centerX="228" centerY="228" width="452" height="452" startAngle="0" endAngle="360">
+          <Stroke color="#309AA0AA" thickness="2" cap="ROUND" />
+        </Arc>
+      </PartDraw>
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+    </Group>
+    <!-- Top Date & Day Slot -->
+    <PartText name="date_day" x="110" y="64" width="260" height="36">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="19" weight="MEDIUM" color="#FF9AA0AA">
+          <Template>%s  ·  %s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[MONTH_S]" /><Parameter expression="[DAY_Z]" /></Template>
+        </Font>
+      </Text>
+      <Variant mode="AMBIENT" target="alpha" value="114" />
+    </PartText>
+
+    <!-- Hour Split-Flap Card (Left) -->
+    <Group name="hour_flap_card" x="65" y="143" width="166" height="186">
+      <PartDraw x="0" y="0" width="166" height="93">
+        <RoundRectangle x="0" y="0" width="166" height="186" cornerRadiusX="18" cornerRadiusY="18">
+          <Fill color="#FF24262B" />
+        </RoundRectangle>
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+      </PartDraw>
+      <PartDraw x="0" y="93" width="166" height="93">
+        <RoundRectangle x="0" y="-93" width="166" height="186" cornerRadiusX="18" cornerRadiusY="18">
+          <Fill color="#FF1C1E22" />
+        </RoundRectangle>
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+      </PartDraw>
+      <PartDraw x="0" y="0" width="166" height="186">
+        <RoundRectangle x="1" y="1" width="164" height="184" cornerRadiusX="18" cornerRadiusY="18">
+          <Stroke color="#88F2F0EB" thickness="1.6" />
+        </RoundRectangle>
+        <Variant mode="AMBIENT" target="alpha" value="158" />
+      </PartDraw>
+      <PartDraw x="0" y="91" width="166" height="4">
+        <Rectangle x="0" y="0" width="166" height="4">
+          <Fill color="#FF0B0C0E" />
+        </Rectangle>
+        <Variant mode="AMBIENT" target="alpha" value="48" />
+      </PartDraw>
+    </Group>
+
+    <!-- Minute Split-Flap Card (Right) -->
+    <Group name="minute_flap_card" x="249" y="143" width="166" height="186">
+      <PartDraw x="0" y="0" width="166" height="93">
+        <RoundRectangle x="0" y="0" width="166" height="186" cornerRadiusX="18" cornerRadiusY="18">
+          <Fill color="#FF24262B" />
+        </RoundRectangle>
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+      </PartDraw>
+      <PartDraw x="0" y="93" width="166" height="93">
+        <RoundRectangle x="0" y="-93" width="166" height="186" cornerRadiusX="18" cornerRadiusY="18">
+          <Fill color="#FF1C1E22" />
+        </RoundRectangle>
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+      </PartDraw>
+      <PartDraw x="0" y="0" width="166" height="186">
+        <RoundRectangle x="1" y="1" width="164" height="184" cornerRadiusX="18" cornerRadiusY="18">
+          <Stroke color="#88F2F0EB" thickness="1.6" />
+        </RoundRectangle>
+        <Variant mode="AMBIENT" target="alpha" value="158" />
+      </PartDraw>
+      <PartDraw x="0" y="91" width="166" height="4">
+        <Rectangle x="0" y="0" width="166" height="4">
+          <Fill color="#FF0B0C0E" />
+        </Rectangle>
+        <Variant mode="AMBIENT" target="alpha" value="48" />
+      </PartDraw>
+    </Group>
+
+    <!-- Primary Digital Flip Time -->
+    <DigitalClock x="0" y="0" width="480" height="480">
+      <TimeText x="65" y="143" width="166" height="186" format="hh" hourFormat="12" align="CENTER">
+        <Font family="barlow_condensed_bold" size="132" color="#FFF2F0EB" />
+        <Transform target="alpha" value="255">
+          <Animation duration="0.52" interpolation="EASE_IN_OUT" />
+        </Transform>
+        <Variant mode="AMBIENT" target="alpha" value="158" />
+      </TimeText>
+
+      <TimeText x="249" y="143" width="166" height="186" format="mm" hourFormat="12" align="CENTER">
+        <Font family="barlow_condensed_bold" size="132" color="#FFF2F0EB" />
+        <Transform target="alpha" value="255">
+          <Animation duration="0.52" interpolation="EASE_IN_OUT" />
+        </Transform>
+        <Variant mode="AMBIENT" target="alpha" value="158" />
+      </TimeText>
+      <PartText x="80" y="294" width="42" height="22">
+        <Text align="START">
+          <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#FFE29A3E">
+            <Template>%s<Parameter expression="[AMPM_STRING]" /></Template>
+          </Font>
+        </Text>
+        <Variant mode="AMBIENT" target="alpha" value="103" />
+      </PartText>
+    </DigitalClock>
+
+    <ComplicationSlot x="102" y="366" width="84" height="58" slotId="1" displayName="slot_battery" supportedTypes="RANGED_VALUE SHORT_TEXT">
+      <BoundingOval x="0" y="0" width="84" height="58" />
+      <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="SHORT_TEXT" />
+      <Complication type="SHORT_TEXT">
+        <PartText x="0" y="6" width="84" height="28">
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="21" weight="MEDIUM" color="#FFF2F0EB">
+              <Template>%s<Parameter expression="[BATTERY_PERCENT]%" /></Template>
+            </Font>
+          </Text>
+          <Variant mode="AMBIENT" target="alpha" value="111" />
+        </PartText>
+        <PartText x="0" y="34" width="84" height="18">
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="12" weight="NORMAL" color="#FF9AA0AA">BAT</Font>
+          </Text>
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+
+    <ComplicationSlot x="198" y="366" width="84" height="58" slotId="2" displayName="slot_steps" supportedTypes="SHORT_TEXT RANGED_VALUE">
+      <BoundingOval x="0" y="0" width="84" height="58" />
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
+      <Complication type="SHORT_TEXT">
+        <PartText x="0" y="6" width="84" height="28">
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="21" weight="MEDIUM" color="#FFF2F0EB">
+              <Template>%s<Parameter expression="[STEP_COUNT]" /></Template>
+            </Font>
+          </Text>
+          <Variant mode="AMBIENT" target="alpha" value="111" />
+        </PartText>
+        <PartText x="0" y="34" width="84" height="18">
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="12" weight="NORMAL" color="#FF9AA0AA">STP</Font>
+          </Text>
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+
+    <ComplicationSlot x="294" y="366" width="84" height="58" slotId="3" displayName="slot_heart_rate" supportedTypes="SHORT_TEXT">
+      <BoundingOval x="0" y="0" width="84" height="58" />
+      <DefaultProviderPolicy defaultSystemProvider="HEART_RATE" defaultSystemProviderType="SHORT_TEXT" />
+      <Complication type="SHORT_TEXT">
+        <PartText x="0" y="6" width="84" height="28">
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="21" weight="MEDIUM" color="#FFF2F0EB">
+              <Template>%s<Parameter expression="[HEART_RATE]" /></Template>
+            </Font>
+          </Text>
+          <Variant mode="AMBIENT" target="alpha" value="111" />
+        </PartText>
+        <PartText x="0" y="34" width="84" height="18">
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="12" weight="NORMAL" color="#FF9AA0AA">BPM</Font>
+          </Text>
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+  </Scene>
+</WatchFace>

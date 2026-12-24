@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Chronos Flap</string>
+    <string name="theme_label">Color Theme</string>
+    <string name="seconds_label">Show Seconds</string>
+    <string name="ring_label">Dial Tick Ring</string>
+    <string name="slot_battery">Battery</string>
+    <string name="slot_steps">Steps</string>
+    <string name="slot_heart_rate">Heart Rate</string>
+    <string name="theme_matte_charcoal">Matte Charcoal</string>
+    <string name="theme_warm_ivory">Warm Ivory</string>
+    <string name="theme_amoled_mono">AMOLED Mono</string>
+    <string name="theme_braun_amber">Braun Amber</string>
+    <string name="theme_slate_sage">Slate Sage</string>
+    <string name="theme_midnight_navy">Midnight Navy</string>
+</resources>
